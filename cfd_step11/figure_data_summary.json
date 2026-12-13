@@ -1,0 +1,9 @@
+{
+  "source": "Pinned CFDPython Step11 original50Jacobi iteration case",
+  "nt": 700,
+  "max_speed": 1.0,
+  "pressure_min": -2.7729664980516855,
+  "pressure_max": 3.035122206512562,
+  "u_l2": 9.58536500990768,
+  "v_l2": 3.409524463721218
+}

@@ -1,0 +1,1 @@
+{"gpu":"NVIDIA H100 80GB HBM3","global_memory_bytes":85019590656,"cuda_runtime":12080,"cuda_driver":13020,"cublas_version":120804,"cusparse_version":12508,"precision":"float64","gpu_count_used":1,"solve_trials":7,"matvec_calls_per_trial":100}

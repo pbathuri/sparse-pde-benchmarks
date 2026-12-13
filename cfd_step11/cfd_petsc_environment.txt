@@ -1,0 +1,4 @@
+Petsc Release Version 3.21.2, May 29, 2024 
+MPI ranks: 1
+Requested OMP/MKL/OpenBLAS threads: 1
+PETSc debug build: yes

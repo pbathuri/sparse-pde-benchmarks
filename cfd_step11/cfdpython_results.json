@@ -1,0 +1,142 @@
+{
+  "upstream": {
+    "repository": "https://github.com/barbagroup/CFDPython",
+    "commit": "92c8220070824e95402d83f193c4e496f4308dcb",
+    "notebook": "lessons/14_Step_11.ipynb",
+    "notebook_sha256": "fc1094f423f8cb6743f0ccdd253b52d0a825cf392a8b8396f9b5b18509b47fce",
+    "code_cells_loaded_verbatim": [
+      21,
+      23,
+      25,
+      27
+    ],
+    "license": "BSD3-Clause software; CC-BY3 instructional material; local CFDPython_LICENSE"
+  },
+  "model": {
+    "nx": 41,
+    "ny": 41,
+    "domain": [
+      0,
+      2,
+      0,
+      2
+    ],
+    "rho": 1.0,
+    "nu": 0.1,
+    "dt": 0.001,
+    "lid_velocity": 1.0,
+    "velocity_boundary": "no slip other walls; top u1; exact upstream corner order",
+    "pressure_boundary": "left/right/bottom homogeneous Neumann; top homogeneous Dirichlet"
+  },
+  "precision": "float64",
+  "numpy": "2.4.5",
+  "scipy": "1.17.1",
+  "requested_blas_threads": 1,
+  "full_flow_cases": [
+    {
+      "nt": 100,
+      "simulated_time": 0.1,
+      "upstream_50_single_run_ms": 46.6293339850381,
+      "sparse_lu_single_run_ms": 10.930040967650712,
+      "upstream_final_pressure_relative_residual": 5.824033986021371e-05,
+      "velocity_change_relative_l2": 4.954247627532552e-05,
+      "pressure_change_relative_l2": 0.0008341168213776186
+    },
+    {
+      "nt": 700,
+      "simulated_time": 0.7000000000000001,
+      "upstream_50_single_run_ms": 326.4812919078395,
+      "sparse_lu_single_run_ms": 77.8882090235129,
+      "upstream_final_pressure_relative_residual": 9.414283661231792e-06,
+      "velocity_change_relative_l2": 3.1361096743189317e-06,
+      "pressure_change_relative_l2": 3.3969786309330926e-05
+    }
+  ],
+  "snapshot": {
+    "source": "last pressure RHS of independently reset nt700 upstream run",
+    "unknowns": 1521,
+    "nnz": 7449,
+    "rhs_norm": 3927.166825828147,
+    "binary": "cfdpython_pressure_n41.bin",
+    "initial_guess": "UpstreamJacobi50 uses pressure from before its final update; matched-toleranceJacobi andCG use zeros; LU needs no initial guess",
+    "matched_relative_tolerance": 1e-08,
+    "jacobi_convergence_checked_every": 50,
+    "lu_setup_single_ms": 1.5222079819068313,
+    "timing": "one warmup+7trials; excludes matrix assembly/factorization and residual checks; includes pressure-array reconstruction or initial guess copy",
+    "runs": [
+      {
+        "method": "Upstream Jacobi50",
+        "iterations": 50,
+        "relative_residual": 9.414283661231792e-06,
+        "relative_error_vs_LU": 0.0029032013527987175,
+        "median_ms": 0.39145792834460735,
+        "q25_ms": 0.38716656854376197,
+        "q75_ms": 0.3953960258513689,
+        "samples_ms": [
+          0.3982909256592393,
+          0.3961670445278287,
+          0.39145792834460735,
+          0.3862919984385371,
+          0.38712506648153067,
+          0.38720807060599327,
+          0.3946250071749091
+        ]
+      },
+      {
+        "method": "Jacobi to1e-8 zero start",
+        "iterations": 21400,
+        "relative_residual": 9.945811686182616e-09,
+        "relative_error_vs_LU": 7.049452348513766e-06,
+        "median_ms": 168.99274999741465,
+        "q25_ms": 168.74910407932475,
+        "q75_ms": 173.11574995983392,
+        "samples_ms": [
+          168.99274999741465,
+          177.82474996056408,
+          175.7159159751609,
+          167.75841696653515,
+          168.66916709113866,
+          168.82904106751084,
+          170.51558394450694
+        ]
+      },
+      {
+        "method": "SciPy sparse LU",
+        "iterations": null,
+        "relative_residual": 4.069004174973075e-16,
+        "relative_error_vs_LU": 0.0,
+        "median_ms": 0.045708962716162205,
+        "q25_ms": 0.045458495151251554,
+        "q75_ms": 0.04716700641438365,
+        "samples_ms": [
+          0.05395791959017515,
+          0.048291985876858234,
+          0.046042026951909065,
+          0.04537496715784073,
+          0.045708962716162205,
+          0.04541699308902025,
+          0.04549999721348286
+        ]
+      },
+      {
+        "method": "SciPy CG zero start",
+        "iterations": 199,
+        "relative_residual": 9.620168390702619e-09,
+        "relative_error_vs_LU": 5.204669161744336e-08,
+        "median_ms": 3.005292033776641,
+        "q25_ms": 2.8810619842261076,
+        "q75_ms": 3.0742500093765557,
+        "samples_ms": [
+          3.0978749273344874,
+          2.9002910014241934,
+          2.786541939713061,
+          2.861832967028022,
+          3.0742500675842166,
+          3.005292033776641,
+          3.0742499511688948
+        ]
+      }
+    ]
+  },
+  "interpretation": "Original50Jacobiiterations do not enforce a residual tolerance. Full-flow differences arise from pressure accuracy; fixed50 runtime is not a fair matched-accuracy speed baseline."
+}
